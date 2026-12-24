@@ -779,3 +779,7 @@ body {
 .user-panel {
   cursor: pointer;
 }
+.channel-hash,
+.hash {
+  font-weight: 700;
+}

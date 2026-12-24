@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Router Panel</title>
+  <title>Konektika</title>
   <link rel="stylesheet" href="styles.css">
 </head>
 <body>
@@ -15,13 +15,13 @@
     </nav>
 
     <aside class="sidebar">
-      <div class="sidebar-header"><h1>Router Panel</h1></div>
+      <div class="sidebar-header"><h1>Konektika</h1></div>
 
       <div class="sidebar-section">
         <div class="section-title">СЕТЬ</div>
-        <div class="channel active" data-tab="status"><span class="channel-hash">#</span><span>состояние сети</span></div>
-        <div class="channel" data-tab="params"><span class="channel-hash">#</span><span>параметры</span></div>
-        <div class="channel" data-tab="security"><span class="channel-hash">#</span><span>безопасность</span></div>
+        <div class="channel active" data-tab="status"><span class="channel-hash">•</span><span>состояние сети</span></div>
+        <div class="channel" data-tab="params"><span class="channel-hash">•</span><span>параметры</span></div>
+        <div class="channel" data-tab="security"><span class="channel-hash">•</span><span>безопасность</span></div>
       </div>
 
       <div class="user-panel" id="user-panel-btn" title="Открыть профиль">
@@ -36,7 +36,7 @@
 
     <main class="main">
       <header class="main-header">
-        <div class="channel-name"><span class="hash">#</span><span id="tab-title">состояние сети</span></div>
+        <div class="channel-name"><span class="hash">•</span><span id="tab-title">состояние сети</span></div>
         <div class="header-right">
           <span class="status-indicator offline" id="connection-status">Загрузка...</span>
         </div>
@@ -112,7 +112,7 @@
         </div>
       </div>
 
-      <!-- Вкладка 3: безопасность (заглушка) -->
+      <!-- Вкладка 3: безопасность -->
       <div class="content tab-content" data-content="security" style="display:none;">
         <div class="content-left" style="flex:1;">
           <div class="panel">

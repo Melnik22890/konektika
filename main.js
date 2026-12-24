@@ -40,7 +40,7 @@ function createWindow() {
       contextIsolation: true,
       nodeIntegration: false
     },
-    title: 'Router Panel'
+    title: 'Konektika'
   });
 
   mainWindow.loadFile('index.html');
@@ -166,7 +166,7 @@ ipcMain.handle('apply-settings', async (event, settings) => {
 // ===== Тест скорости =====
 
 const DURATION_SEC = 10;
-const DOWNLOAD_URL = 'https://speed.cloudflare.com/__down?bytes=100000000';
+const DOWNLOAD_URL = 'https://speed.cloudflare.com/__down?bytes=8000000';
 const UPLOAD_URL = 'https://speed.cloudflare.com/__up';
 
 ipcMain.handle('speed-test-download', async (event) => {

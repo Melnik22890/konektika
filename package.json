@@ -1,7 +1,7 @@
 {
-  "name": "pico-app",
+  "name": "konektika",
   "version": "1.0.0",
-  "description": "Панель управления роутером",
+  "description": "Konektika — панель управления сетью",
   "main": "main.js",
   "scripts": {
     "start": "electron .",
