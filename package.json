@@ -1,0 +1,22 @@
+{
+  "name": "pico-app",
+  "version": "1.0.0",
+  "description": "Панель управления роутером",
+  "main": "main.js",
+  "scripts": {
+    "start": "electron .",
+    "dev": "electron ."
+  },
+  "dependencies": {
+    "systeminformation": "^5.23.0"
+  },
+  "devDependencies": {
+    "electron": "^33.0.0"
+  },
+  "allowScripts": {
+    "electron@33.4.11": true
+  },
+  "overrides": {
+    "yauzl": "^3.3.1"
+  }
+}

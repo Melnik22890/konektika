@@ -1,0 +1,131 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Router Panel</title>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <div class="app">
+    <nav class="servers">
+      <div class="server active" title="Главная"><span>◈</span></div>
+      <div class="server-separator"></div>
+      <div class="server" title="Настройки"><span>⚙</span></div>
+    </nav>
+
+    <aside class="sidebar">
+      <div class="sidebar-header"><h1>Router Panel</h1></div>
+
+      <div class="sidebar-section">
+        <div class="section-title">СЕТЬ</div>
+        <div class="channel active" data-tab="status"><span class="channel-hash">#</span><span>состояние сети</span></div>
+        <div class="channel" data-tab="params"><span class="channel-hash">#</span><span>параметры</span></div>
+        <div class="channel" data-tab="security"><span class="channel-hash">#</span><span>безопасность</span></div>
+      </div>
+
+      <div class="user-panel">
+        <div class="user-avatar">?</div>
+        <div class="user-info">
+          <div class="user-name">Гость</div>
+          <div class="user-status">не зарегистрирован</div>
+        </div>
+        <button class="btn-small" id="open-register-btn" title="Регистрация">＋</button>
+      </div>
+    </aside>
+
+    <main class="main">
+      <header class="main-header">
+        <div class="channel-name"><span class="hash">#</span><span id="tab-title">состояние сети</span></div>
+        <div class="header-right">
+          <span class="status-indicator offline" id="connection-status">Загрузка...</span>
+        </div>
+      </header>
+
+      <!-- Вкладка 1: состояние сети -->
+      <div class="content tab-content" data-content="status">
+        <div class="content-left">
+          <div class="panel">
+            <div class="panel-title">Текущее подключение</div>
+            <div class="ports-list" id="current-info">
+              <div class="empty">Загрузка...</div>
+            </div>
+            <div class="panel-actions">
+              <button class="btn" id="refresh-btn">Обновить</button>
+            </div>
+          </div>
+        </div>
+
+        <div class="content-right">
+          <div class="panel">
+            <div class="panel-title">Скорость сети</div>
+
+            <div class="speedometer-wrap">
+              <canvas id="speedometer" width="260" height="260"></canvas>
+              <div class="speedometer-center">
+                <div class="speedometer-value" id="speed-main">0.00</div>
+                <div class="speedometer-unit">Мбит/с</div>
+              </div>
+            </div>
+
+            <div class="speed-panel" id="speed-panel">
+              <div class="speed-row">
+                <span class="speed-label">Загрузка</span>
+                <span class="speed-value" id="rx-speed">0.00 Мбит/с</span>
+              </div>
+              <div class="speed-row">
+                <span class="speed-label">Отдача</span>
+                <span class="speed-value" id="tx-speed">0.00 Мбит/с</span>
+              </div>
+              <button class="btn primary" id="speed-test-btn">Запустить тест</button>
+              <p class="form-status" id="speed-test-status"></p>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Вкладка 2: параметры -->
+      <div class="content tab-content" data-content="params" style="display:none;">
+        <div class="content-right" style="flex:1;">
+          <div class="panel">
+            <div class="panel-title">Изменить настройки</div>
+            <form id="settings-form" class="settings-form">
+              <label>IP-адрес
+                <input type="text" id="ip" placeholder="192.168.0.100" />
+              </label>
+              <label>Маска подсети
+                <input type="text" id="mask" placeholder="255.255.255.0" />
+              </label>
+              <label>Шлюз
+                <input type="text" id="gateway" placeholder="192.168.0.1" />
+              </label>
+              <label>DNS
+                <input type="text" id="dns" placeholder="8.8.8.8, 8.8.4.4" />
+              </label>
+              <label>Пароль роутера
+                <input type="password" id="router-password" placeholder="••••••••" />
+              </label>
+              <button type="submit" class="btn primary">Применить</button>
+              <p id="form-status" class="form-status"></p>
+            </form>
+          </div>
+        </div>
+      </div>
+
+      <!-- Вкладка 3: безопасность (заглушка) -->
+      <div class="content tab-content" data-content="security" style="display:none;">
+        <div class="content-left" style="flex:1;">
+          <div class="panel">
+            <div class="panel-title">Безопасность</div>
+            <div class="log" style="padding:16px;">
+              <div class="empty">Раздел в разработке</div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </main>
+  </div>
+
+  <script src="renderer.js"></script>
+</body>
+</html>

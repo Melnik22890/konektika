@@ -1,0 +1,29 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8">
+  <title>Регистрация — Pico App</title>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body class="register-body">
+  <h2>Регистрация</h2>
+  <form id="register-form">
+    <label>Имя пользователя
+      <input type="text" id="username" autocomplete="username" required />
+    </label>
+    <label>Email
+      <input type="email" id="email" autocomplete="email" required />
+    </label>
+    <label>Пароль
+      <input type="password" id="password" autocomplete="new-password" required minlength="6" />
+    </label>
+    <label>Повторите пароль
+      <input type="password" id="passwordConfirm" autocomplete="new-password" required minlength="6" />
+    </label>
+    <button type="submit" class="btn primary">Зарегистрироваться</button>
+    <p id="error" class="error"></p>
+  </form>
+
+  <script src="register-renderer.js"></script>
+</body>
+</html>

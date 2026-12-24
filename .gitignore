@@ -1,0 +1,24 @@
+# Зависимости
+node_modules/
+
+# Сборка
+dist/
+out/
+build/
+
+# Логи
+npm-debug.log*
+yarn-debug.log*
+yarn-error.log*
+
+# ОС
+.DS_Store
+Thumbs.db
+
+# Данные пользователя (не коммитим)
+user.json
+
+# Редакторы
+.vscode/
+.idea/
+*.swp
