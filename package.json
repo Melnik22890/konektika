@@ -35,13 +35,15 @@
       "register-renderer.js",
       "index.html",
       "register.html",
-      "styles.css"
+      "styles.css",
+      "build/icon.ico"
     ],
     "asarUnpack": [
       "node_modules/systeminformation/**"
     ],
     "win": {
       "sign": false,
+      "icon": "build/icon.ico",
       "target": [
         {
           "target": "nsis",
