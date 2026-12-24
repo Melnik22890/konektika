@@ -13,6 +13,10 @@ const speedMain = document.getElementById('speed-main');
 const speedTestBtn = document.getElementById('speed-test-btn');
 const speedTestStatus = document.getElementById('speed-test-status');
 
+const profileModal = document.getElementById('profile-modal');
+const closeProfileBtn = document.getElementById('close-profile-btn');
+const userPanelBtn = document.getElementById('user-panel-btn');
+
 const MAX_SPEED = 100;
 
 function setStatus(text, online = false) {
@@ -222,7 +226,11 @@ tabs.forEach(tab => {
 
 // ===== Панель пользователя =====
 
+let currentUser = null;
+
 function updateUserPanel(user) {
+  currentUser = user;
+
   const nameEl = document.querySelector('.user-name');
   const userStatusEl = document.querySelector('.user-status');
   const avatarEl = document.querySelector('.user-avatar');
@@ -236,10 +244,46 @@ function updateUserPanel(user) {
     userStatusEl.textContent = 'не зарегистрирован';
     avatarEl.textContent = '?';
   }
+
+  // Обновляем модалку профиля
+  updateProfileModal(user);
 }
 
-document.getElementById('open-register-btn')?.addEventListener('click', () => {
+function updateProfileModal(user) {
+  const username = user?.username || 'Гость';
+  const email = user?.email || '—';
+  const isGuest = !user || !user.username;
+
+  document.getElementById('profile-username').textContent = username;
+  document.getElementById('profile-status').textContent = isGuest ? 'не зарегистрирован' : 'онлайн';
+
+  document.getElementById('profile-avatar').textContent = isGuest ? '?' : username[0].toUpperCase();
+  document.getElementById('profile-username-full').textContent = username;
+  document.getElementById('profile-email').textContent = email;
+  document.getElementById('profile-status-full').textContent = isGuest ? 'не зарегистрирован' : 'онлайн';
+  document.getElementById('profile-date').textContent = isGuest ? '—' : (user.date || '—');
+}
+
+document.getElementById('open-register-btn')?.addEventListener('click', (e) => {
+  e.stopPropagation();
   window.api.openRegister();
+});
+
+userPanelBtn?.addEventListener('click', () => {
+  profileModal.style.display = 'flex';
+});
+
+closeProfileBtn?.addEventListener('click', () => {
+  profileModal.style.display = 'none';
+});
+
+profileModal?.addEventListener('click', (e) => {
+  if (e.target === profileModal) profileModal.style.display = 'none';
+});
+
+document.getElementById('edit-profile-btn')?.addEventListener('click', () => {
+  // Пока заглушка
+  alert('Редактирование профиля — в разработке');
 });
 
 (async () => {

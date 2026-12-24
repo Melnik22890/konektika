@@ -24,7 +24,7 @@
         <div class="channel" data-tab="security"><span class="channel-hash">#</span><span>безопасность</span></div>
       </div>
 
-      <div class="user-panel">
+      <div class="user-panel" id="user-panel-btn" title="Открыть профиль">
         <div class="user-avatar">?</div>
         <div class="user-info">
           <div class="user-name">Гость</div>
@@ -124,6 +124,91 @@
         </div>
       </div>
     </main>
+  </div>
+
+  <!-- Модальное окно профиля -->
+  <div class="modal-overlay" id="profile-modal" style="display:none;">
+    <div class="profile-modal">
+      <button class="modal-close" id="close-profile-btn">✕</button>
+
+      <div class="profile-banner"></div>
+
+      <div class="profile-header">
+        <div class="profile-avatar" id="profile-avatar">?</div>
+        <div class="profile-header-info">
+          <div class="profile-username" id="profile-username">Гость</div>
+          <div class="profile-status" id="profile-status">не зарегистрирован</div>
+        </div>
+        <button class="btn primary" id="edit-profile-btn">Редактировать профиль</button>
+      </div>
+
+      <div class="profile-body">
+        <div class="profile-section">
+          <div class="profile-section-title">О пользователе</div>
+          <div class="profile-card">
+            <div class="profile-row">
+              <span class="profile-label">Email</span>
+              <span class="profile-value" id="profile-email">—</span>
+            </div>
+            <div class="profile-row">
+              <span class="profile-label">Имя пользователя</span>
+              <span class="profile-value" id="profile-username-full">—</span>
+            </div>
+            <div class="profile-row">
+              <span class="profile-label">Статус</span>
+              <span class="profile-value" id="profile-status-full">—</span>
+            </div>
+            <div class="profile-row">
+              <span class="profile-label">Дата регистрации</span>
+              <span class="profile-value" id="profile-date">—</span>
+            </div>
+          </div>
+        </div>
+
+        <div class="profile-section">
+          <div class="profile-section-title">Настройки</div>
+          <div class="profile-card">
+            <div class="profile-row">
+              <span class="profile-label">Цвет интерфейса</span>
+              <select class="profile-select" id="theme-select">
+                <option value="discord">Discord (по умолчанию)</option>
+                <option value="dark">Тёмный</option>
+                <option value="blue">Синий</option>
+                <option value="purple">Фиолетовый</option>
+              </select>
+            </div>
+            <div class="profile-row">
+              <span class="profile-label">Язык</span>
+              <select class="profile-select" id="lang-select">
+                <option value="ru">Русский</option>
+                <option value="en">English</option>
+              </select>
+            </div>
+            <div class="profile-row">
+              <span class="profile-label">Уведомления</span>
+              <label class="switch">
+                <input type="checkbox" checked />
+                <span class="slider"></span>
+              </label>
+            </div>
+          </div>
+        </div>
+
+        <div class="profile-section">
+          <div class="profile-section-title">Дополнительно</div>
+          <div class="profile-card">
+            <div class="profile-row">
+              <span class="profile-label">Версия приложения</span>
+              <span class="profile-value">1.0.0</span>
+            </div>
+            <div class="profile-row">
+              <span class="profile-label">Сборка</span>
+              <span class="profile-value">dev</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
   </div>
 
   <script src="renderer.js"></script>
