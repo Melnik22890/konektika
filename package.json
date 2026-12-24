@@ -5,18 +5,56 @@
   "main": "main.js",
   "scripts": {
     "start": "electron .",
-    "dev": "electron ."
+    "dev": "electron .",
+    "pack": "electron-builder --dir",
+    "dist": "electron-builder"
   },
   "dependencies": {
-    "systeminformation": "^5.23.0"
+    "systeminformation": "^6.3.1"
   },
   "devDependencies": {
-    "electron": "^33.0.0"
+    "electron": "^33.0.0",
+    "electron-builder": "^25.0.0"
   },
   "allowScripts": {
     "electron@33.4.11": true
   },
   "overrides": {
     "yauzl": "^3.3.1"
+  },
+  "build": {
+    "appId": "com.konektika.app",
+    "productName": "Konektika",
+    "directories": {
+      "output": "dist"
+    },
+    "files": [
+      "main.js",
+      "preload.js",
+      "renderer.js",
+      "register-renderer.js",
+      "index.html",
+      "register.html",
+      "styles.css"
+    ],
+    "asarUnpack": [
+      "node_modules/systeminformation/**"
+    ],
+    "win": {
+      "sign": false,
+      "target": [
+        {
+          "target": "nsis",
+          "arch": ["x64"]
+        }
+      ]
+    },
+    "nsis": {
+      "oneClick": false,
+      "allowToChangeInstallationDirectory": true,
+      "createDesktopShortcut": true,
+      "createStartMenuShortcut": true,
+      "shortcutName": "Konektika"
+    }
   }
 }
